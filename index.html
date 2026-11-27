@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kite RiskFit – Interactive Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F9FB;--card:#fff;--bd:#E5E7EB;--ink:#0F172A;--ink2:#475569;--mut:#64748B;--blue:#387ED1;--grn:#0F766E;--grnbg:#E6F4F1;--red:#DC2626;--redbg:#FEF2F2;--amb:#B45309;--ambbg:#FFFBEB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0B1220;--card:#111A2C;--bd:#26324A;--ink:#E2E8F0;--ink2:#CBD5E1;--mut:#94A3B8;--grnbg:#0F2E2B;--redbg:#3A1A1A;--ambbg:#33280F;--grn:#2DD4BF;--red:#F87171;--amb:#FBBF24}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0B1220;--card:#111A2C;--bd:#26324A;--ink:#E2E8F0;--ink2:#CBD5E1;--mut:#94A3B8;--grnbg:#0F2E2B;--redbg:#3A1A1A;--ambbg:#33280F;--grn:#2DD4BF;--red:#F87171;--amb:#FBBF24}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,"Noto Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.tick{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:6px 16px;background:var(--card);border-bottom:1px solid var(--bd);font-size:12px;color:var(--ink2)}
+.tick b{color:var(--ink)}.up{color:var(--grn)}
+.pill{padding:1px 9px;border-radius:10px;font-size:11px;font-weight:600;background:var(--ambbg);color:var(--amb);border:1px solid var(--bd)}
+.stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--bd)}
+.wrap{max-width:1000px;margin:0 auto;padding:8px 16px}
+.tour{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tour span{font-size:11px;color:var(--mut);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-right:2px}
+.tour button{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:14px;padding:4px 11px;font:500 12px Inter,sans-serif;cursor:pointer}
+.tour button.on{border-color:var(--blue);color:var(--blue);background:var(--card)}
+.hud{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.badge{padding:3px 10px;border-radius:5px;font-size:12px;font-weight:600}
+.b-c{background:var(--grnbg);color:var(--grn)}.b-g{background:var(--ambbg);color:var(--amb)}.b-r{background:var(--redbg);color:var(--red)}
+.meter{flex:1;min-width:180px}.meter small{color:var(--mut);font-size:11px}
+.track{height:7px;border-radius:4px;background:var(--bd);overflow:hidden}.fill{height:100%;transition:width .3s}
+.steps{display:flex;gap:2px;margin-top:6px;overflow-x:auto}
+.steps button{flex:1;min-width:112px;border:0;border-bottom:2px solid var(--bd);background:none;color:var(--mut);padding:5px 2px;font:600 12px Inter,sans-serif;text-align:left;cursor:pointer}
+.steps button.on{border-color:var(--blue);color:var(--blue)}
+.note{margin:10px 0 0;padding:7px 11px;background:var(--card);border:1px solid var(--bd);border-left:3px solid var(--blue);border-radius:4px;font-size:13px;color:var(--ink2)}
+main{max-width:1000px;margin:0 auto;padding:14px 16px 40px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:16px;margin-bottom:14px}
+.ey{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:4px}
+.hero{font-size:26px;font-weight:700;line-height:1.15}.sub{font-size:13px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}@media(max-width:600px){.kpis{grid-template-columns:1fr}}
+.kpis .card{margin:0}
+label.l{display:block;font-size:12px;color:var(--mut);margin:10px 0 3px}
+input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;margin-top:6px}.chips button{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:12px;padding:2px 10px;font:500 12px Inter,sans-serif;cursor:pointer}
+.mc{border:1px solid var(--bd);border-radius:6px;padding:12px;cursor:pointer;margin-bottom:10px;background:var(--card)}
+.mc.on{border:2px solid var(--blue);padding:11px}.mc b{display:block}
+.seg{display:flex;border:1px solid var(--bd);border-radius:5px;overflow:hidden}
+.seg button{flex:1;padding:9px 6px;border:0;border-right:1px solid var(--bd);background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.seg button:last-child{border:0}.seg button.on{background:var(--blue);color:#fff}
+.btn{padding:10px 16px;border:0;border-radius:5px;font:600 14px Inter,sans-serif;cursor:pointer;color:#fff;background:var(--blue);transition:opacity .15s}
+.btn.g{background:var(--grn);color:#fff}.btn.r{background:var(--red);color:#fff}
+.btn.o{background:none;color:var(--blue);border:1px solid var(--blue)}.btn.ro{background:none;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,.mc:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper{display:flex;align-items:center;gap:12px}.stepper button{width:36px;height:36px;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:5px;font-size:18px;cursor:pointer}
+.bar{display:grid;grid-template-columns:130px 1fr 64px;gap:8px;align-items:center;margin:8px 0;font-size:12px}
+.bar .t{height:12px;background:var(--bd);border-radius:3px;overflow:hidden}.bar .f{height:100%;min-width:3px;transition:width .3s}.bar b{text-align:right}
+.strip{padding:10px 12px;border-radius:5px;margin:10px 0;font-size:13px}
+.s-a{background:var(--ambbg);color:var(--amb);border:1px solid var(--bd)}.s-r{background:var(--redbg);color:var(--red);border:1px solid var(--red)}.s-g{background:var(--grnbg);color:var(--grn);border:1px solid var(--grn)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}.kv:last-child{border:0}
+.red{color:var(--red)}.grn{color:var(--grn)}
+.ai{border:2px dashed var(--mut);border-radius:6px;padding:14px;margin-bottom:14px;background:var(--card)}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 15px;border-radius:5px;max-width:90%;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;font-size:13px}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="tick"><span>NIFTY 50: <b>24,982.40</b> <span class="up">+0.42%</span></span><span>INDIA VIX: <b>13.8</b></span><span class="pill">Simulated Demo Data</span></div>
+<div class="stick"><div class="wrap">
+<div class="tour" id="tour"></div><div class="hud" id="hud"></div><div class="steps" id="steps"></div></div></div>
+<main><div id="note"></div><div id="app"></div></main><div id="toast" role="status"></div>
+<script>
+const LOT=65,PE=120,SLP=.2,CAP=50000;
+const init=()=>({scr:1,mode:'commit',budget:1000,tmp:1000,per:1000,locked:false,lockAmt:1000,ord:'B',lots:1,ps:108,ack:false,pos:null,unprot:false,rej:null,tour:-1,note:''});
+const S=init();
+const f=n=>(n<0?'\u2212':'')+'\u20B9'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const lotRisk=()=>S.ord==='A'?PE*LOT:(PE-S.ps)*LOT*(1+SLP);
+const rem=()=>S.budget-(S.pos?S.pos.risk:0);
+const perm=()=>Math.max(0,Math.floor(rem()/lotRisk()));
+let tt;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.className='show';clearTimeout(tt);tt=setTimeout(()=>t.className='',3000)};
+const go=n=>{S.scr=n;render();scrollTo(0,0)};
+const ts=()=>new Date().toLocaleTimeString('en-IN');
+const bars=rows=>{const mx=Math.max(...rows.map(r=>r.v),1);return rows.map(r=>`<div class="bar"><span>${r.l}</span><div class="t"><div class="f" style="width:${Math.max(2,r.v/mx*100)}%;background:${r.c}"></div></div><b>${f(r.v)}</b></div>`).join('')};
+const R='var(--red)',G='var(--grn)',A='var(--amb)',M='var(--mut)';
+
+function saveBudget(){const v=S.tmp;if(!(v>0))return;
+ if(S.mode==='commit'&&S.locked&&v>S.lockAmt){S.rej={t:ts(),id:'AUD-'+(Math.random()*9e5+1e5|0)};S.tmp=S.budget;toast('RMS rejected: budget locked until next session');render();return}
+ S.budget=v;S.rej=null;if(S.locked)S.lockAmt=v;toast('Daily budget saved: '+f(v));render()}
+function setMode(m){if(S.locked&&S.mode==='commit'&&m==='guided'){toast('RMS rejected: Commitment Mode is locked until next session');return}S.mode=m;toast((m==='commit'?'Commitment':'Guided')+' Mode selected');render()}
+function place(ov){const r=S.lots*lotRisk(),p=S.pos;S.pos={lots:(p?p.lots:0)+S.lots,risk:(p?p.risk:0)+r,mode:S.ord,ov:ov||(p&&p.ov)};S.locked=true;S.lockAmt=S.budget;S.unprot=false;S.ack=false;toast(ov?'Override logged. Order placed':'Order placed with linked SL');go(4)}
+
+function s1(){return `<div class="cols"><div class="card"><div class="ey">Risk profile</div><div class="hero">${f(S.budget)} <span class="sub">daily budget</span></div><div class="sub">Sets how many lots Kite lets you buy.</div>
+<label class="l">Trading capital</label><input type="number" value="${CAP}" disabled>
+<label class="l">Daily risk budget (\u20B9)</label><input type="number" value="${S.tmp}" onchange="S.tmp=+this.value;render()">
+<div class="chips">${[500,1000,2000].map(v=>`<button onclick="S.tmp=${v};render()">${f(v)}</button>`).join('')}</div>
+<label class="l">Per-trade limit (\u20B9)</label><input type="number" value="${S.per}" onchange="S.per=+this.value">
+<div class="acts"><button class="btn" onclick="saveBudget()">Save budget</button></div>
+${S.rej?`<div class="strip s-r"><b>RMS rejection</b> \u00B7 ${S.rej.t} \u00B7 ${S.rej.id}<br>Daily budget locked in Commitment Mode until next trading session. Lowering is still allowed.</div>`:''}</div>
+<div><div class="mc ${S.mode==='guided'?'on':''}" tabindex="0" role="button" onclick="setMode('guided')"><div class="ey">Guided Mode</div><b>Warnings you can override</b><span class="sub">Overrides are logged.</span></div>
+<div class="mc ${S.mode==='commit'?'on':''}" tabindex="0" role="button" onclick="setMode('commit')"><div class="ey">Commitment Mode \u00B7 voluntary opt-in</div><b>Server-side RMS lock</b><span class="sub">Across web, mobile and API. Exits always open.</span></div>
+<div class="card"><div class="ey">Lock test</div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${S.locked?'checked':''} onchange="S.locked=this.checked;S.lockAmt=S.budget;render()"> Simulate 1st trade placed today</label>
+<div class="sub" style="margin-top:6px">Locked at ${f(S.lockAmt)}. Raise above it in Commitment Mode and RMS rejects.</div></div></div></div>
+<div class="acts" style="justify-content:flex-end"><button class="btn" onclick="go(2)">Next: Order ticket</button></div>`}
+
+function s2(){const risk=S.lots*lotRisk(),p=perm();return `<div class="cols"><div class="card"><div class="ey">Kite order ticket</div><div class="hero">NIFTY 25000 CE <span class="sub">NRML \u00B7 BUY</span></div>
+<div class="kv"><span>Lot size</span><b>${LOT}</b></div><div class="kv"><span>Entry premium</span><b>${f(PE)}</b></div><div class="kv"><span>Slippage buffer</span><b>${SLP*100}%</b></div>
+<label class="l">Your stop-loss trigger (\u20B9)</label><input type="number" value="${S.ps}" onchange="S.ps=Math.min(PE-1,Math.max(1,+this.value||108));render()">
+<label class="l">Sizing mode</label><div class="seg"><button class="${S.ord==='A'?'on':''}" onclick="S.ord='A';S.ack=false;render()">A: Conservative<br>${f(PE*LOT)}/lot</button><button class="${S.ord==='B'?'on':''}" onclick="S.ord='B';render()">B: Stop-adjusted<br>${f((PE-S.ps)*LOT*(1+SLP))}/lot</button></div>
+<label class="l">Lots</label><div class="stepper"><button aria-label="Fewer lots" onclick="S.lots=Math.max(1,S.lots-1);render()">\u2212</button><b class="hero">${S.lots}</b><button aria-label="More lots" onclick="S.lots=Math.min(3,S.lots+1);render()">+</button><span class="sub">${S.lots*LOT} qty</span></div></div>
+<div class="card"><div class="ey">Live RiskFit preview</div><div class="hero ${p<S.lots?'red':'grn'}">Permitted: ${p} lot${p===1?'':'s'}</div><div class="sub">${S.ord==='A'?'Mode A counts the full premium as risk.':'Mode B counts the buffered loss to your stop.'}</div>
+${bars([{l:'Remaining budget',v:rem(),c:M},{l:'Planned risk',v:risk,c:S.lots>p?R:G},{l:'Full premium gap',v:S.lots*PE*LOT,c:A}])}
+<div class="acts"><button class="btn" onclick="go(3)">Run RiskFit check</button></div></div></div>`}
+
+function s3(){const lr=lotRisk(),risk=S.lots*lr,p=perm(),over=S.lots>p,gap=S.lots*PE*LOT,loss=S.lots*(PE-S.ps)*LOT*(1+SLP);
+ const ok=!over&&(S.ord==='A'||S.ack);
+ const fix=S.ord==='A'?`<button class="btn o" onclick="S.ord='B';S.lots=1;render()">Switch to Mode B, 1 lot</button>`:p>=1?`<button class="btn o" onclick="S.lots=${p};render()">Adjust to ${p} Lot${p>1?'s':''}</button>`:'';
+ let st=!over?`<div class="strip s-g"><b>Within budget.</b> ${f(rem()-risk)} left after this order.</div>`:S.mode==='commit'?`<div class="strip s-r"><b>Server-side RMS block.</b> Blocked: ${S.lots} lot${S.lots>1?'s':''} = ${f(risk)} planned risk, exceeds ${f(rem())} remaining budget</div>`:`<div class="strip s-a"><b>Over budget.</b> ${f(risk)} planned risk vs ${f(rem())} remaining. Override is logged.</div>`;
+ return `<div class="kpis"><div class="card"><div class="ey">Permitted lots</div><div class="hero ${over?'red':'grn'}">${p}</div><div class="sub">of ${S.lots} requested</div></div>
+<div class="card"><div class="ey">Planned buffered loss</div><div class="hero">${f(S.ord==='A'?risk:loss)}</div><div class="sub">${S.ord==='A'?'Mode A: full premium':'Stop-adjusted, +20% buffer'}</div></div>
+<div class="card"><div class="ey">Full gap exposure</div><div class="hero red">${f(gap)}</div><div class="sub">Worst case, premium to zero</div></div></div>
+<div class="card"><div class="ey">Risk comparison</div>${bars([{l:'Remaining budget',v:rem(),c:M},{l:S.ord==='A'?'Planned risk (Mode A)':'Planned stop-adjusted loss',v:S.ord==='A'?risk:loss,c:S.ord==='A'?R:G},{l:'Worst-case full premium',v:gap,c:R}])}
+<div class="strip s-a" style="margin-bottom:0">${f(loss)} is a planned buffered loss, not a guaranteed cap. Gaps, illiquidity or rejected exits can cost the full ${f(gap)} premium.</div></div>
+${S.ord==='B'?`<label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px"><input type="checkbox" ${S.ack?'checked':''} onchange="S.ack=this.checked;render()"> I confirm a broker-managed linked SL at ${f(S.ps)}, auto-resized to match partial fills.</label>`:''}
+${st}<div class="acts">${over?fix:''}${over&&S.mode==='guided'?`<button class="btn r" onclick="place(true)">Override &amp; Proceed (Logged)</button>`:''}<button class="btn g" ${ok?'':'disabled'} onclick="place(false)">${S.ord==='B'?'Place Order + Linked SL':'Buy'}</button><button class="btn o" onclick="go(2)">Back to ticket</button></div>`}
+
+function s4(){const P=S.pos;if(!P)return `<div class="card"><div class="ey">Position</div><div class="hero">No open position</div><div class="sub">Exit completed. Place an order to continue the test.</div><div class="acts"><button class="btn" onclick="go(3)">Go to RiskFit check</button></div></div>`;
+ const used=P.risk,cov=S.unprot||P.mode==='A'?0:P.lots*LOT,qty=P.lots*LOT,locked=S.unprot||rem()<lotRisk();
+ const pill=S.unprot?`<span class="badge b-r">\u26A0 UNPROTECTED</span>`:P.mode==='A'?`<span class="badge b-g">No linked SL (Mode A)</span>`:`<span class="badge b-c">\u2713 Linked SL Active @ ${f(S.ps)}</span>`;
+ return `<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><div class="ey">Open position</div><div class="hero">NIFTY 25000 CE \u00B7 ${P.lots} Lot${P.lots>1?'s':''} <span class="sub">${qty} qty \u00B7 NRML \u00B7 Entry ${f(PE)}</span></div></div>${pill}</div>
+${S.unprot?`<div class="strip s-r"><b>UNPROTECTED.</b> Stop-loss cancelled or rejected. New risk is locked by RMS. Exit stays open.<br>Session SL failures &gt; 2% automatically revert new orders to Conservative Mode.</div>`:''}
+<div class="bar" style="grid-template-columns:150px 1fr 120px"><span>Daily risk used</span><div class="t"><div class="f" style="width:${Math.min(100,used/S.budget*100)}%;background:${used>S.budget?R:A}"></div></div><b>${f(used)} / ${f(S.budget)}</b></div>
+<div class="bar" style="grid-template-columns:150px 1fr 120px"><span>SL coverage</span><div class="t"><div class="f" style="width:${cov/qty*100}%;background:${cov?G:R}"></div></div><b>${P.mode==='A'?'n/a':cov+' / '+qty+' qty'}</b></div>
+<div class="kv"><span>Remaining daily budget</span><b class="${rem()<0?'red':''}">${f(rem())}</b></div>${P.ov?'<div class="kv"><span>Override</span><b>Logged</b></div>':''}</div>
+<div class="acts"><button class="btn ro" ${S.unprot||P.mode==='A'?'disabled':''} onclick="S.unprot=true;toast('SL rejected: position flagged Unprotected');render()">Simulate SL Cancellation / Rejection</button>
+<button class="btn" ${locked?'disabled':''} onclick="go(2)">Add More Lots${locked?' (RMS locked)':''}</button>
+<button class="btn g" onclick="S.pos=null;S.unprot=false;toast('Position closed. Exits are never blocked');render()">Exit / Close Position</button></div>`}
+
+function s5(){return `<div class="kpis"><div class="card"><div class="ey">Risk-budget adherence</div><div class="hero grn">84%</div><div class="sub">of sessions within budget</div></div>
+<div class="card"><div class="ey">Excess exposure blocked</div><div class="hero">${f(3744)}</div><div class="sub">by RMS this week</div></div>
+<div class="card"><div class="ey">Cost of overrides</div><div class="hero red">${f(-2700)}</div><div class="sub">3 Guided overrides</div></div></div>
+<div class="card"><div class="ey">Counterfactual \u00B7 100% deterministic</div>${bars([{l:'Actual weekly P&L',v:4200,c:R},{l:'Rule-followed baseline',v:1500,c:G}]).replace('\u20B94,200','\u2212\u20B94,200').replace('\u20B91,500','\u2212\u20B91,500')}
+<div class="strip s-a">Overriding your own limits cost ${f(2700)} (64% of your weekly loss).</div><button class="btn" onclick="S.mode='commit';toast('Commitment Mode set for next week');go(1)">Switch to Commitment Mode for Next Week</button></div>
+<div class="ai"><span class="badge b-g">AI-Powered \u00B7 Post-Market Read-Only</span><p style="margin:10px 0 6px"><b>Revenge-sizing cluster detected:</b> 3 oversized NIFTY option orders attempted within 15 minutes of a losing trade (Tue 10:42 AM, Thu 1:15 PM, Fri 2:08 PM).</p><div class="sub">Generated solely from your own trade log under DPDP opt-in consent. Hard guardrails block trade signals, price targets and stop recommendations.</div></div>`}
+
+const tours=[['\u2713 Buy 1 Lot (Mode B)','Tick the linked-SL box, then Place Order + Linked SL. 1 lot = \u20B9936 planned, \u20B964 left.'],['\u2715 2-Lot RMS Block','2 lots = \u20B91,872 planned risk. Buy is disabled; use Adjust to 1 Lot.'],['\uD83D\uDD12 Raise Locked Budget','RMS just rejected a raise to \u20B92,000. Try lowering the budget: that is allowed.'],['\u26A0 SL Failure Lock','Protected position loaded. Click Simulate SL Cancellation, then note Add More Lots locks and Exit stays open.'],['\uD83D\uDCCA Weekly Counterfactual','Rule-followed baseline vs actual P&L, plus the read-only AI summary.']];
+function tour(i){Object.assign(S,init());S.tour=i;S.note=tours[i][1];
+ if(i===0){S.scr=3}
+ if(i===1){S.lots=2;S.scr=3}
+ if(i===2){S.locked=true;S.scr=1;S.tmp=2000;S.note=tours[2][1];saveBudget();return}
+ if(i===3){S.pos={lots:1,risk:936,mode:'B',ov:false};S.locked=true;S.scr=4}
+ if(i===4){S.scr=5}
+ render();scrollTo(0,0)}
+function reset(){Object.assign(S,init());toast('Demo reset');render()}
+const names=['Risk Profile','Order Ticket','RiskFit Check','Protected Position','Weekly Review'];
+function render(){
+ document.getElementById('tour').innerHTML='<span>Quick test</span>'+tours.map((t,i)=>`<button class="${S.tour===i?'on':''}" onclick="tour(${i})">${t[0]}</button>`).join('');
+ const r=rem(),pct=Math.max(0,Math.min(100,r/S.budget*100));
+ document.getElementById('hud').innerHTML=`<span class="badge ${S.mode==='commit'?'b-c':'b-g'}">${S.mode==='commit'?'Commitment Mode':'Guided Mode'}</span>
+ <div class="meter"><small>Remaining daily budget: <b>${f(r)}</b> of ${f(S.budget)}</small><div class="track"><div class="fill" style="width:${pct}%;background:${r<0?R:G}"></div></div></div>
+ <span class="badge ${S.locked&&S.mode==='commit'?'b-r':'b-c'}">${S.locked&&S.mode==='commit'?'\uD83D\uDD12 RMS Locked':'Unlocked'}</span><button class="btn o" style="padding:4px 12px;font-size:12px" onclick="reset()">Reset Demo</button>`;
+ document.getElementById('steps').innerHTML=names.map((n,i)=>`<button class="${S.scr===i+1?'on':''}" onclick="go(${i+1})">${i+1}. ${n}</button>`).join('');
+ document.getElementById('note').innerHTML=S.note?`<div class="note">${S.note}</div>`:'';
+ document.getElementById('app').innerHTML=[s1,s2,s3,s4,s5][S.scr-1]();
+}
+render();
+</script></body></html>
